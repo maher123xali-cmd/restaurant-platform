@@ -1,0 +1,21 @@
+{
+  "name": "restaurant-platform",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev:api": "npm run start:dev -w @restaurant/api",
+    "dev:web": "npm run dev -w @restaurant/web",
+    "build": "npm run build -w @restaurant/api && npm run build -w @restaurant/web",
+    "build:api": "npm run build -w @restaurant/api",
+    "build:web": "npm run build -w @restaurant/web",
+    "start:api": "npm run start:prod -w @restaurant/api",
+    "start:web": "npm run start -w @restaurant/web",
+    "package": "powershell -ExecutionPolicy Bypass -File scripts/package-release.ps1",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down"
+  }
+}
